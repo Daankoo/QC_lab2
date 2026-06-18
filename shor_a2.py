@@ -27,7 +27,7 @@ result = sim.run(transpile(qc, sim), shots=1024).result()
 counts = result.get_counts()
 print(counts)
 
-print("\nАналіз:")
+print("\nAnalysis:")
 for bitstring, count in sorted(counts.items(), key=lambda x: -x[1]):
     measured = int(bitstring, 2)
     if measured == 0:
@@ -36,4 +36,4 @@ for bitstring, count in sorted(counts.items(), key=lambda x: -x[1]):
     if r % 2 == 0:
         f1 = gcd(2**(r//2) - 1, 15)
         f2 = gcd(2**(r//2) + 1, 15)
-        print(f"  виміряно={measured}, r={r} → 15 = {f1} × {f2}")
+        print(f"  measured={measured}, r={r} -> 15 = {f1} x {f2}")
